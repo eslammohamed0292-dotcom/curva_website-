@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { @apply bg-paper font-body text-ink antialiased; font-feature-settings: 'kern', 'liga'; }
+::selection { background: #000; color: #fff; }
+:focus-visible { outline: 2px solid #000; outline-offset: 3px; }
+.on-dark :focus-visible { outline-color: #fff; }
+.skip { position: absolute; left: -9999px; top: 8px; z-index: 100; background: #000; color: #fff; padding: 10px 16px; }
+.skip:focus { left: 8px; }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@layer components {
+  .h-display { @apply font-display font-light tracking-tight; }
+  .container-x { @apply mx-auto w-full max-w-[1480px] px-5 md:px-8 lg:px-12; }
+  .btn { @apply inline-flex h-12 items-center justify-center gap-2 border border-ink bg-ink px-8 text-sm tracking-wide text-paper transition-colors hover:bg-paper hover:text-ink disabled:cursor-not-allowed disabled:opacity-40; }
+  .btn-ghost { @apply inline-flex h-12 items-center justify-center gap-2 border border-ink bg-transparent px-8 text-sm tracking-wide text-ink transition-colors hover:bg-ink hover:text-paper disabled:opacity-40; }
+  .link-u { @apply underline decoration-1 underline-offset-[6px] transition-colors hover:text-graphite; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+}
