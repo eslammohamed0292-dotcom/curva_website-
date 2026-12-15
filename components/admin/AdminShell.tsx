@@ -19,7 +19,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
           <div className="flex items-center gap-4"><Link href="/admin" aria-label="Dashboard"><Logo className="h-4 w-auto" /></Link><span className="hidden text-sm text-graphite sm:inline">Admin</span></div>
           <div className="flex items-center gap-5 text-[15px]">
             <a href="/" target="_blank" rel="noopener noreferrer" className="link-u">View site</a>
-            <button onClick={async () => { await browserDb().auth.signOut(); router.push('/admin/login'); router.refresh(); }} className="h-10">Sign out</button>
+            <button onClick={async () => { await browserDb().auth.signOut(); router.push('/login'); router.refresh(); }} className="h-10">Sign out</button>
           </div>
         </div>
         <nav aria-label="Admin" className="container-x no-scrollbar flex gap-7 overflow-x-auto">
